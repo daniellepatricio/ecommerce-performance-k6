@@ -1,0 +1,88 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: test/k6/tests/ecommerce-performance.test.js
+ web dashboard: http://127.0.0.1:5665
+        output: csv (/tmp/raw.csv)
+
+     scenarios: (100.00%) 2 scenarios, 200 max VUs, 4m0s max duration (incl. graceful stop):
+              * compra_usuarios_virtuais: Up to 20 looping VUs for 3m30s over 4 stages (gracefulRampDown: 30s, exec: jornadaDeCompra, gracefulStop: 30s)
+              * navegacao_throughput: Up to 15.00 iterations/s for 3m30s over 5 stages (maxVUs: 30-180, exec: navegacaoNoCatalogo, gracefulStop: 30s)
+
+time="2026-12-12T18:45:49-03:00" level=info msg="[setup] categoria 51 e produtos [5001, 5002, 5003, 5004, 5005] criados para o teste" source=console
+
+================ RESUMO DO TESTE DE PERFORMANCE ================
+API: http://localhost:3000
+Requests: 9961 (46.58 req/s)
+Duração média global: 355.3 ms | p95: 2000.6 ms
+http_req_failed: 3.66% | erros_aplicacao (5xx): 3.66%
+checks: 96.34% | iterações: 2222
+pedidos_criados: 23 | sucesso_checkout: 7.19%
+usuarios_cadastrados: 20
+
+---- SLO por endpoint (média <= 400 ms e erros 5xx <= 1.00%) ----
+Endpoint                       Reqs       Média         p95  Erros 5xx  SLO
+POST /auth/register              20     17.9 ms     20.3 ms      0.00%  OK
+POST /auth/login                 21     17.5 ms     19.7 ms      0.00%  OK
+GET /auth/me                     20      0.7 ms      1.0 ms      0.00%  OK
+GET /categories                1902      0.4 ms      0.5 ms      0.00%  OK
+GET /products                  2222    543.7 ms    801.2 ms      0.00%  VIOLADO (latência)
+GET /products/:id              2222      0.4 ms      0.5 ms      0.00%  OK
+GET /products/:id/stock         320      0.4 ms      0.6 ms      0.00%  OK
+GET /search/products           1902   1207.1 ms   2001.2 ms      0.00%  VIOLADO (latência)
+POST /cart/items                320      0.9 ms      1.1 ms      0.00%  OK
+GET /cart                       320      0.5 ms      0.7 ms      0.00%  OK
+POST /orders                    320     50.8 ms     51.5 ms     92.81%  VIOLADO (erros)
+GET /orders                     320     50.9 ms     51.6 ms     21.25%  VIOLADO (erros)
+GET /orders/:id                  23      0.6 ms      0.8 ms      0.00%  OK
+PATCH /orders/:id/status         23      0.6 ms      0.9 ms      0.00%  OK
+
+---- Thresholds ----
+✓ checks: rate>0.95
+✓ duracao_checkout: p(95)<2000
+✓ duracao_jornada_navegacao: p(95)<3000
+✗ erros_aplicacao: rate<0.01
+✓ erros_aplicacao{name:GET /auth/me}: rate<0.01
+✓ erros_aplicacao{name:GET /cart}: rate<0.01
+✓ erros_aplicacao{name:GET /categories}: rate<0.01
+✗ erros_aplicacao{name:GET /orders}: rate<0.01
+✓ erros_aplicacao{name:GET /orders/:id}: rate<0.01
+✓ erros_aplicacao{name:GET /products}: rate<0.01
+✓ erros_aplicacao{name:GET /products/:id}: rate<0.01
+✓ erros_aplicacao{name:GET /products/:id/stock}: rate<0.01
+✓ erros_aplicacao{name:GET /search/products}: rate<0.01
+✓ erros_aplicacao{name:PATCH /orders/:id/status}: rate<0.01
+✓ erros_aplicacao{name:POST /auth/login}: rate<0.01
+✓ erros_aplicacao{name:POST /auth/register}: rate<0.01
+✓ erros_aplicacao{name:POST /cart/items}: rate<0.01
+✗ erros_aplicacao{name:POST /orders}: rate<0.01
+✓ http_req_duration: avg<400
+✗ http_req_duration: p(95)<1500
+✓ http_req_duration{name:GET /auth/me}: avg<400
+✓ http_req_duration{name:GET /cart}: avg<400
+✓ http_req_duration{name:GET /categories}: avg<400
+✓ http_req_duration{name:GET /orders}: avg<400
+✓ http_req_duration{name:GET /orders/:id}: avg<400
+✗ http_req_duration{name:GET /products}: avg<400
+✓ http_req_duration{name:GET /products/:id}: avg<400
+✓ http_req_duration{name:GET /products/:id/stock}: avg<400
+✗ http_req_duration{name:GET /search/products}: avg<400
+✓ http_req_duration{name:PATCH /orders/:id/status}: avg<400
+✓ http_req_duration{name:POST /auth/login}: avg<400
+✓ http_req_duration{name:POST /auth/register}: avg<400
+✓ http_req_duration{name:POST /cart/items}: avg<400
+✓ http_req_duration{name:POST /orders}: avg<400
+✗ http_req_failed: rate<0.01
+✓ pedidos_criados: count>0
+✗ sucesso_checkout: rate>0.95
+================================================================
+
+running (3m33.9s), 000/112 VUs, 2222 complete and 0 interrupted iterations
+compra_usuarios_virtuais ✓ [ 100% ] 00/20 VUs    3m30s 
+navegacao_throughput     ✓ [ 100% ] 000/092 VUs  3m30s  00.50 iters/s
+time="2026-12-12T18:49:23-03:00" level=error msg="thresholds on metrics 'erros_aplicacao, erros_aplicacao{name:GET /orders}, erros_aplicacao{name:POST /orders}, http_req_duration, http_req_duration{name:GET /products}, http_req_duration{name:GET /search/products}, http_req_failed, sucesso_checkout' have been crossed"

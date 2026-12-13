@@ -1,0 +1,92 @@
+[
+  {
+    "termo": "notebook",
+    "categoria": "Electronics",
+    "precoMin": 100,
+    "precoMax": 6000
+  },
+  {
+    "termo": "smartphone",
+    "categoria": "Computers",
+    "precoMin": 50,
+    "precoMax": 6000
+  },
+  {
+    "termo": "headphone",
+    "categoria": "Smartphones",
+    "precoMin": 100,
+    "precoMax": 3000
+  },
+  {
+    "termo": "keyboard",
+    "categoria": "Gaming",
+    "precoMin": 100,
+    "precoMax": 5000
+  },
+  {
+    "termo": "monitor",
+    "categoria": "Books",
+    "precoMin": 200,
+    "precoMax": 5500
+  },
+  {
+    "termo": "livro",
+    "categoria": "Home",
+    "precoMin": 49,
+    "precoMax": 2000
+  },
+  {
+    "termo": "cadeira",
+    "categoria": "Sports",
+    "precoMin": 100,
+    "precoMax": 5600
+  },
+  {
+    "termo": "camera",
+    "categoria": "Audio",
+    "precoMin": 100,
+    "precoMax": 5600
+  },
+  {
+    "termo": "smart tv",
+    "categoria": "Kitchen",
+    "precoMin": 100,
+    "precoMax": 5600
+  },
+  {
+    "termo": "running",
+    "categoria": "Fashion",
+    "precoMin": 49,
+    "precoMax": 5600
+  },
+  {
+    "termo": "pro",
+    "categoria": "Computers",
+    "precoMin": 1000,
+    "precoMax": 5000
+  },
+  {
+    "termo": "wireless",
+    "categoria": "Smartphones",
+    "precoMin": 49,
+    "precoMax": 4000
+  },
+  {
+    "termo": "gaming",
+    "categoria": "Gaming",
+    "precoMin": 500,
+    "precoMax": 5600
+  },
+  {
+    "termo": "digital",
+    "categoria": "Audio",
+    "precoMin": 49,
+    "precoMax": 3000
+  },
+  {
+    "termo": "shoes",
+    "categoria": "Fashion",
+    "precoMin": 49,
+    "precoMax": 5600
+  }
+]
